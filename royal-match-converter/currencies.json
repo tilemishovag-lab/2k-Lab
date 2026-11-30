@@ -1,0 +1,18 @@
+{
+  "game": "Royal Match",
+  "baseCurrency": "coin",
+  "note": "Курсы примерные, рассчитаны по ценам внутриигрового магазина. Все значения указаны в монетах (coin).",
+  "currencies": [
+    { "id": "coin",       "name": "Coins",       "nameRu": "Монеты",            "icon": "🪙", "valueInCoins": 1 },
+    { "id": "usd",        "name": "US Dollar",   "nameRu": "Доллар (реальные)", "icon": "💵", "valueInCoins": 500 },
+    { "id": "star",       "name": "Stars",       "nameRu": "Звёзды",            "icon": "⭐", "valueInCoins": 100 },
+    { "id": "life",       "name": "Lives",       "nameRu": "Жизни",             "icon": "❤️", "valueInCoins": 180 },
+    { "id": "hammer",     "name": "Royal Hammer","nameRu": "Королевский молот", "icon": "🔨", "valueInCoins": 450 },
+    { "id": "arrow",      "name": "Arrow",       "nameRu": "Стрела",            "icon": "🏹", "valueInCoins": 450 },
+    { "id": "cannon",     "name": "Cannon",      "nameRu": "Пушка",             "icon": "💣", "valueInCoins": 450 },
+    { "id": "jester_hat", "name": "Jester Hat",  "nameRu": "Шляпа шута",        "icon": "🎩", "valueInCoins": 900 },
+    { "id": "rocket",     "name": "Rocket",      "nameRu": "Ракета",            "icon": "🚀", "valueInCoins": 300 },
+    { "id": "tnt",        "name": "TNT",         "nameRu": "Динамит",           "icon": "🧨", "valueInCoins": 300 },
+    { "id": "light_ball", "name": "Light Ball",  "nameRu": "Световой шар",      "icon": "🔮", "valueInCoins": 400 }
+  ]
+}
