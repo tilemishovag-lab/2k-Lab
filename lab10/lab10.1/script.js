@@ -497,3 +497,174 @@ document.addEventListener("DOMContentLoaded", () => {
   if (startQuizBtn) startQuizBtn.addEventListener("click", startTimedQuiz);
   if (restartQuizBtn) restartQuizBtn.addEventListener("click", startTimedQuiz);
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const crudListEl = document.getElementById("crudList");
+  const crudForm = document.getElementById("crudForm");
+  if (!crudListEl || !crudForm) return;
+
+  const CRUD_STORAGE_KEY = "grammarCrudJsonData";
+
+  const initialJsonData = [
+    {
+      id: 1,
+      title: "1. Present Simple",
+      category: "present",
+      example: "I study English every day. — Я учу английский каждый день."
+    },
+    {
+      id: 2,
+      title: "2. Present Continuous",
+      category: "present",
+      example: "I am reading a book. — Я сейчас читаю книгу."
+    },
+    {
+      id: 3,
+      title: "3. Present Perfect",
+      category: "present",
+      example: "I have finished my homework. — Я закончила домашнюю работу."
+    },
+    {
+      id: 4,
+      title: "5. Past Simple",
+      category: "past",
+      example: "I watched a movie yesterday. — Я смотрела фильм вчера."
+    },
+    {
+      id: 5,
+      title: "9. Future Simple",
+      category: "future",
+      example: "I will call you tomorrow. — Я позвоню тебе завтра."
+    }
+  ];
+
+  function loadJsonItems() {
+    const saved = localStorage.getItem(CRUD_STORAGE_KEY);
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return [...initialJsonData];
+      }
+    }
+    return [...initialJsonData];
+  }
+
+  let jsonItems = loadJsonItems();
+
+  function saveJsonItems() {
+    localStorage.setItem(CRUD_STORAGE_KEY, JSON.stringify(jsonItems));
+  }
+
+  const editIdInput = document.getElementById("crudEditId");
+  const titleInput = document.getElementById("crudTitle");
+  const categoryInput = document.getElementById("crudCategory");
+  const exampleInput = document.getElementById("crudExample");
+  const submitBtn = document.getElementById("crudSubmitBtn");
+  const cancelEditBtn = document.getElementById("crudCancelEditBtn");
+  const resetJsonBtn = document.getElementById("resetCrudJsonBtn");
+
+  function clearCrudForm() {
+    editIdInput.value = "";
+    titleInput.value = "";
+    categoryInput.value = "present";
+    exampleInput.value = "";
+    submitBtn.textContent = "➕ Добавить запись";
+    cancelEditBtn.style.display = "none";
+  }
+
+  function renderJsonItems() {
+    crudListEl.innerHTML = "";
+
+    if (!jsonItems.length) {
+      crudListEl.innerHTML = `<p style="color: #718096;">Записей пока нет. Добавьте новую запись через форму выше.</p>`;
+      return;
+    }
+
+    jsonItems.forEach((item) => {
+      const card = document.createElement("div");
+      card.style.cssText = "padding: 12px 14px; border: 1px solid #cbd5e0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;";
+
+      const info = document.createElement("div");
+      info.innerHTML = `
+        <strong>${item.title}</strong>
+        <span class="category-badge" style="margin-left: 8px; margin-bottom: 0;">${item.category}</span>
+        <p style="margin-top: 4px; font-size: 0.92rem;">${item.example}</p>
+      `;
+
+      const actions = document.createElement("div");
+      actions.style.cssText = "display: flex; gap: 8px;";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "nav-btn";
+      editBtn.style.cursor = "pointer";
+      editBtn.textContent = "✏️ Изменить";
+      editBtn.addEventListener("click", () => {
+        editIdInput.value = String(item.id);
+        titleInput.value = item.title;
+        categoryInput.value = item.category;
+        exampleInput.value = item.example;
+        submitBtn.textContent = "💾 Сохранить изменения";
+        cancelEditBtn.style.display = "inline-block";
+        titleInput.focus();
+      });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "nav-btn";
+      deleteBtn.style.cursor = "pointer";
+      deleteBtn.textContent = "🗑️ Удалить";
+      deleteBtn.addEventListener("click", () => {
+        jsonItems = jsonItems.filter((el) => el.id !== item.id);
+        saveJsonItems();
+        if (editIdInput.value === String(item.id)) {
+          clearCrudForm();
+        }
+        renderJsonItems();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      card.appendChild(info);
+      card.appendChild(actions);
+      crudListEl.appendChild(card);
+    });
+  }
+
+  crudForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    const category = categoryInput.value;
+    const example = exampleInput.value.trim();
+
+    if (!title || !example) return;
+
+    if (editIdInput.value) {
+      const targetId = Number(editIdInput.value);
+      jsonItems = jsonItems.map((item) =>
+        item.id === targetId ? { ...item, title, category, example } : item
+      );
+    } else {
+      const nextId = jsonItems.length ? Math.max(...jsonItems.map((i) => i.id)) + 1 : 1;
+      jsonItems.push({ id: nextId, title, category, example });
+    }
+
+    saveJsonItems();
+    renderJsonItems();
+    clearCrudForm();
+  });
+
+  cancelEditBtn.addEventListener("click", clearCrudForm);
+
+  if (resetJsonBtn) {
+    resetJsonBtn.addEventListener("click", () => {
+      jsonItems = [...initialJsonData];
+      saveJsonItems();
+      clearCrudForm();
+      renderJsonItems();
+    });
+  }
+
+  renderJsonItems();
+});
