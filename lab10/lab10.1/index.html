@@ -207,7 +207,42 @@
       </form>
     </section>
   </main>
+<section class="welcome-card" style="margin-top: 25px; text-align: left;" id="crudSection">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h3>📦 CRUD-менеджер контента (JSON)</h3>
+        <button type="button" id="resetCrudJsonBtn" class="nav-btn" style="cursor: pointer;">↺ Сбросить к исходному JSON</button>
+      </div>
 
+      <form id="crudForm" style="margin-top: 15px;">
+        <input type="hidden" id="crudEditId" value="">
+
+        <div class="form-group">
+          <label for="crudTitle">Название / тема</label>
+          <input type="text" id="crudTitle" placeholder="Например: Present Simple — регулярное действие" required>
+        </div>
+
+        <div class="form-group">
+          <label for="crudCategory">Категория</label>
+          <select id="crudCategory" style="padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 0.95rem;">
+            <option value="present">present</option>
+            <option value="past">past</option>
+            <option value="future">future</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="crudExample">Пример / содержание</label>
+          <input type="text" id="crudExample" placeholder="Например: I study English every day." required>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" id="crudSubmitBtn" class="nav-btn" style="cursor: pointer; padding: 10px 16px;">➕ Добавить запись</button>
+          <button type="button" id="crudCancelEditBtn" class="nav-btn" style="cursor: pointer; padding: 10px 16px; display: none;">Отмена редактирования</button>
+        </div>
+      </form>
+
+      <div id="crudList" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;"></div>
+    </section>
   <script src="script.js"></script>
 </body>
 </html>
